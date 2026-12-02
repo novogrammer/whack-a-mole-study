@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "./global";
 
 *,
@@ -19,9 +20,13 @@ body {
 }
 
 #app {
-  @include global.sp-and-pc-block((
-    width: 375px,
-  ));
+  --layout-unit: calc(100vw / #{math.div(global.$design-width-sp, 1px)});
+
+  @include global.mq-pc() {
+    --layout-unit: calc(#{global.$content-width-pc} / #{math.div(global.$design-width-sp, 1px)});
+  }
+
+  width: global.scaled(375px);
 
   min-height: 100vh;
   min-height: 100svh;
@@ -55,10 +60,8 @@ body {
   align-items: center;
   text-align: center;
 
-  @include global.sp-and-pc-block((
-    top: 40px,
-    padding: 12px 56px,
-  ));
+  top: global.scaled(40px);
+  padding: global.scaled(12px) global.scaled(56px);
 
   &::before {
     content: "";
@@ -68,9 +71,7 @@ body {
     background-size: 100% 100%;
     background-repeat: no-repeat;
 
-    @include global.sp-and-pc-block((
-      inset: 8px 40px,
-    ));
+    inset: global.scaled(8px) global.scaled(40px);
   }
 }
 
@@ -80,14 +81,12 @@ body {
     margin: 0;
     line-height: 1.25;
 
-    @include global.sp-and-pc-block((font-size: 24px));
+    font-size: global.scaled(24px);
   }
 
   p {
-    @include global.sp-and-pc-block((
-      margin: 8px 0px 0px,
-      font-size: 14px,
-    ));
+    margin: global.scaled(8px) global.scaled(0px) global.scaled(0px);
+    font-size: global.scaled(14px);
   }
 
   .result-score {
@@ -96,7 +95,7 @@ body {
     font-variant-numeric: tabular-nums;
     line-height: 1.25;
 
-    @include global.sp-and-pc-block((font-size: 36px));
+    font-size: global.scaled(36px);
   }
 }
 
@@ -105,11 +104,11 @@ body {
   justify-content: space-around;
   margin: 0;
 
-  @include global.sp-and-pc-block((grid-template-columns: 64px 64px));
+  grid-template-columns: global.scaled(64px) global.scaled(64px);
 
   dt {
     text-align: center;
-    @include global.sp-and-pc-block((font-size: 14px));
+    font-size: global.scaled(14px);
   }
 
   dd {
@@ -118,7 +117,7 @@ body {
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 
-    @include global.sp-and-pc-block((font-size: 28px));
+    font-size: global.scaled(28px);
   }
 }
 
@@ -126,14 +125,12 @@ body {
   margin: 0;
   font-weight: 700;
 
-  @include global.sp-and-pc-block((font-size: 32px));
+  font-size: global.scaled(32px);
 }
 
 .unit {
-  @include global.sp-and-pc-block((
-    margin-left: 4px,
-    font-size: 14px,
-  ));
+  margin-left: global.scaled(4px);
+  font-size: global.scaled(14px);
 }
 
 #game {
@@ -153,18 +150,14 @@ body {
   align-items: center;
   justify-content: center;
 
-  @include global.sp-and-pc-block((
-    padding: 24px,
-  ));
+  padding: global.scaled(24px);
 }
 
 .site-footer {
   text-align: center;
 
-  @include global.sp-and-pc-block((
-    padding: 16px 24px,
-    font-size: 14px,
-  ));
+  padding: global.scaled(16px) global.scaled(24px);
+  font-size: global.scaled(14px);
 
   a {
     color: inherit;
@@ -173,13 +166,11 @@ body {
 
 #start-challenge {
   pointer-events: auto;
-  @include global.sp-and-pc-block((
-    min-width: 180px,
-    min-height: 48px,
-    padding: 12px 24px,
-    border-radius: 8px,
-    font-size: 16px,
-  ));
+  min-width: global.scaled(180px);
+  min-height: global.scaled(48px);
+  padding: global.scaled(12px) global.scaled(24px);
+  border-radius: global.scaled(8px);
+  font-size: global.scaled(16px);
 
   border: 0;
   background-color: var(--button-background);

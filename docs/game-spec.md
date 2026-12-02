@@ -131,7 +131,9 @@ Vite + TypeScript + Phaserを使用する。Phaserの標準機能を活用し、
 
 Phaserのゲーム座標は375 × 600px、Canvasの描画解像度は750 × 1200px。カメラを2倍に拡大して座標を保ち、Canvas全体を中央コンテンツの表示幅へ拡縮する。HTMLのUIは透明なレイヤーとして重ねる。空白部分はタップを透過し、ボタンだけが操作を受け付ける。ボタンを隠す際は`visibility: hidden`で領域を保持する。
 
-SCSSの`sp-and-pc-block`は、SPデザイン上のpx値からSP用のvw値とPC用のpx値を生成する。`mq-pc`の切り替え幅は768px。
+SCSSの`global.scaled()`でSPデザイン上のpx値を指定する。数値型かつpx単位であることを検証し、`calc(var(--layout-unit) * 倍率)`を生成する。複数値は`padding: global.scaled(12px) global.scaled(24px)`のように各値へ適用する。
+
+`--layout-unit`は中央コンテンツの`#app`で定義し、SPでは`100vw ÷ 375`、PCでは`500px ÷ 375`へ切り替える。`mq-pc`の切り替え幅は768px。各寸法は次の表示サイズになる。
 
 - SP：`SPデザイン上のpx値 ÷ 375px × 100vw`
 - PC：`SPデザイン上のpx値 × (500 ÷ 375)`
